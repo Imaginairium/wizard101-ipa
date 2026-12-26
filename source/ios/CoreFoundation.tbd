@@ -1,0 +1,12 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ arm64-ios ]
+install-name:    '/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation'
+exports:
+  - targets:     [ arm64-ios ]
+    symbols:     [ _kCFPreferencesCurrentApplication, _kCFTypeDictionaryKeyCallBacks, _kCFTypeDictionaryValueCallBacks,
+                   _CFStringCreateWithCString, _CFPreferencesCopyAppValue, _CFPreferencesSetAppValue, _CFPreferencesAppSynchronize,
+                   _CFRelease, _CFDictionaryContainsKey, _CFDictionaryCreateMutable, _CFDictionaryCreateMutableCopy,
+                   _CFDictionarySetValue, _CFGetTypeID, _CFDictionaryGetTypeID,
+                   _CFNotificationCenterGetLocalCenter, _CFNotificationCenterAddObserver, _CFPreferencesGetAppIntegerValue, _CFURLCreateWithString ]
+...

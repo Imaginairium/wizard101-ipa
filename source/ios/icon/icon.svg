@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#6a4be0"/><stop offset=".55" stop-color="#35208f"/><stop offset="1" stop-color="#150b48"/></radialGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb3ff"/><stop offset="1" stop-color="#1b4fd0"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe88a"/><stop offset="1" stop-color="#f2a71b"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+    <path id="star" d="M0-100 24-33 95-31 39 13 59 81 0 41-59 81-39 13-95-31-24-33Z"/>
+    <path id="spark" d="M0-60Q8-8 60 0 8 8 0 60-8 8-60 0-8-8 0-60Z"/>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="512" cy="520" r="470" fill="url(#glow)"/>
+  <ellipse cx="518" cy="790" rx="384" ry="92" fill="#2a62e2"/>
+  <path d="M134 790A384 92 0 0 0 902 790 384 66 0 0 1 134 790Z" fill="#0d2f9a"/>
+  <path d="M300 716C352 560 420 380 474 262 506 192 584 160 676 178 742 191 782 236 772 268 764 294 722 282 690 274 654 266 634 286 642 330 662 452 700 590 752 770 622 818 414 818 284 770L300 716Z" fill="url(#hat)"/>
+  <path d="M642 330C662 452 700 590 752 770 710 788 664 798 614 803 606 600 600 440 560 330 580 280 620 258 690 274 654 266 634 286 642 330Z" fill="#0d2f9a" opacity=".45"/>
+  <path d="M306 690C420 734 616 734 731 690L752 766C620 818 408 818 284 766Z" fill="url(#gold)"/>
+  <use xlink:href="#star" transform="translate(506 540) rotate(-8) scale(1.2)" fill="url(#gold)"/>
+  <use xlink:href="#spark" transform="translate(236 300) scale(1.15)" fill="#fff3c4"/>
+  <use xlink:href="#spark" transform="translate(830 460) scale(.8)" fill="#fff3c4"/>
+  <use xlink:href="#spark" transform="translate(196 560) scale(.55)" fill="#cfe6ff"/>
+  <use xlink:href="#spark" transform="translate(372 166) scale(.5)" fill="#cfe6ff"/>
+</svg>

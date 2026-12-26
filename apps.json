@@ -1,0 +1,38 @@
+{
+  "name": "Wizard101 on iPhone",
+  "identifier": "com.wizard101mobile.source",
+  "iconURL": "https://raw.githubusercontent.com/Imaginairium/wizard101-ipa/main/icon.png",
+  "apps": [
+    {
+      "name": "Wizard101",
+      "bundleIdentifier": "com.wizard101mobile.app",
+      "developerName": "Unofficial",
+      "subtitle": "Unofficial launcher app",
+      "localizedDescription": "Runs your own Steam copy of Wizard101 through Madeira 0.3.6. The game is not included. Not made or supported by KingsIsle, Valve or the authors of Madeira.",
+      "iconURL": "https://raw.githubusercontent.com/Imaginairium/wizard101-ipa/main/icon.png",
+      "tintColor": "201836",
+      "category": "games",
+      "versions": [
+        {
+          "version": "0.3.6",
+          "buildVersion": "306",
+          "date": "2026-12-26",
+          "size": 425148222,
+          "downloadURL": "https://github.com/Imaginairium/wizard101-ipa/releases/download/v1.2/Wizard101.ipa",
+          "minOSVersion": "18.0",
+          "localizedDescription": "The launcher closes before the game starts, and the app opens straight into the game."
+        }
+      ],
+      "version": "0.3.6",
+      "versionDate": "2026-12-26",
+      "versionDescription": "The launcher closes before the game starts, and the app opens straight into the game.",
+      "downloadURL": "https://github.com/Imaginairium/wizard101-ipa/releases/download/v1.2/Wizard101.ipa",
+      "size": 425148222,
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
