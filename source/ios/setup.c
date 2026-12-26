@@ -6,6 +6,9 @@
  * Once the game is installed, opening the app starts it: the app opens its own link for the game, which is
  * what a Home Screen shortcut to a game does.
  *
+ * What Wizard101 does not need is switched off in Madeira's settings file: the other game stores, notices of new
+ * Madeira versions (this app gets its own) and the sending of logs to Madeira's team.
+ *
  * Whatever is already there stays: other games, a changed Wizard101 entry, changed settings.
  * Only the launcher itself is replaced, when this build brings another one.
  *
@@ -114,6 +117,30 @@ static void place(const char *name, const char *target, int replace)
     }
     free(old);
     free(data);
+}
+
+/* Puts our settings at the start of Madeira's file, once. The last line for a setting counts, so the user's own win. */
+static void add_settings(void)
+{
+    char from[PATH], to[PATH];
+    size_t size = 0, old_size = 0, first = 0;
+    char *ours, *old;
+    snprintf(from, sizeof from, "%s/Wizard101/madeira.cfg", bundle);
+    snprintf(to, sizeof to, "%s/Documents/madeira.cfg", home);
+    if (!(ours = read_file(from, &size))) return;
+    old = read_file(to, &old_size);
+    if (!old) place("madeira.cfg", "Documents/madeira.cfg", 0);
+    else {
+        char mark[80];
+        while (ours[first] && ours[first] != '\n' && first < sizeof mark - 1) { mark[first] = ours[first]; first++; }
+        mark[first] = 0;
+        if (!strstr(old, mark)) {
+            Part parts[] = {{ours, size}, {old, old_size}};
+            write_file(to, parts, 2);
+        }
+    }
+    free(old);
+    free(ours);
 }
 
 /* Where the top-level "entries" list of the library starts, after its bracket. */
@@ -253,6 +280,7 @@ __attribute__((constructor)) static void set_up(void)
     choose_program();
     place("game.cfg", "Library/Application Support/GameConfigs/" CONFIG_NAME, 0);
     place("input.json", "Documents/madeira-input.json", 0);
+    add_settings();
     add_to_library();
     CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), home, opened,
                                     CFStringCreateWithCString(0, "UIApplicationDidBecomeActiveNotification", UTF8), 0, DELIVER_AT_ONCE);

@@ -1,1 +1,1 @@
-The launcher closes before the game starts, and the app opens straight into the game.
+Shows only what Wizard101 needs: the other game stores and Madeira's own update notices are off. Starts the game sooner when there is no update.

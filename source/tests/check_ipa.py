@@ -50,7 +50,7 @@ icons = {APP + p.name for p in (ROOT / "ios/icon").glob("AppIcon*.png")}
 extensions = {n for n in old if re.search(r"\.appex/Info\.plist$", n)}
 need(changed == {APP + "Madeira", APP + "Info.plist"} | icons | extensions and len(icons) == 4 and extensions, "only the program, the Info.plists and the icons differ")
 need({n[len(APP):] for n in new.keys() - old.keys()} == {"Frameworks/Wizard101Setup.dylib", "Wizard101/PlayWizard101.exe", "Wizard101/entry.json",
-     "Wizard101/game.cfg", "Wizard101/input.json", "Wizard101/NOTICE.txt"}, "only our files are added")
+     "Wizard101/game.cfg", "Wizard101/madeira.cfg", "Wizard101/input.json", "Wizard101/NOTICE.txt"}, "only our files are added")
 need(new[APP + "Madeira"][1] & 0o111 == 0o111, "the app can be run")
 
 before, after = source.read(APP + "Madeira"), result.read(APP + "Madeira")
@@ -84,6 +84,9 @@ with tempfile.TemporaryDirectory() as work:
         good &= after[name:name + int(length, 16)] == b"wizplay" and symbols[symbol] < at < min(e for e in ends if e > symbols[symbol])
     need(good, "Madeira's code takes and makes links with this app's name")
 
+swift = "".join(p.read_text(encoding="utf-8") for p in (Path(sys.argv[3]) / "app/Madeira").glob("*.swift") if "generated" not in p.name)
+unknown = [n for n in re.findall(r"env\.(\w+) = 0", build_ipa.SETTINGS) if f'lag("{n}"' not in swift]
+need(not unknown, "Madeira still has every switch we turn off " + " ".join(unknown))
 start = (Path(sys.argv[3]) / "app/Madeira/DockStartProgram.swift").read_text(encoding="utf-8")
 need('key = "MadeiraDockStartProgram"' in start, "Madeira still keeps the Steam start choice under that name")
 entry = json.loads(result.read(APP + "Wizard101/entry.json"))
@@ -115,10 +118,10 @@ with tempfile.TemporaryDirectory() as work:
         (work / n / "Documents").mkdir(parents=True)
         return work / n
 
-    LIB, EXE, CFG, INPUT = "Documents/madeira-library.json", f"Documents/wine/drive_c/{build_ipa.GAME_FOLDER}/PlayWizard101.exe", f"Library/Application Support/GameConfigs/{name}", "Documents/madeira-input.json"
+    SET, LIB, EXE, CFG, INPUT = "Documents/madeira.cfg", "Documents/madeira-library.json", f"Documents/wine/drive_c/{build_ipa.GAME_FOLDER}/PlayWizard101.exe", f"Library/Application Support/GameConfigs/{name}", "Documents/madeira-input.json"
     home = fresh("new")
     files = open_app(home)
-    need(set(files) == {LIB, EXE, CFG, INPUT, "prefs.txt"}, "a new install gets the launcher, the game entry, its config and touch input")
+    need(set(files) == {SET, LIB, EXE, CFG, INPUT, "prefs.txt"}, "a new install gets the launcher, the game entry, its config, settings and touch input")
     need(json.loads(files[LIB]) == {"version": 1, "entries": [entry]}, "Wizard101 is in the library")
     need(files[EXE] == (ROOT / "launcher/PlayWizard101.exe").read_bytes(), "the launcher is whole")
     need(files["prefs.txt"] == b"799960=PlayWizard101.exe;", "Steam starts the launcher")
@@ -136,6 +139,9 @@ with tempfile.TemporaryDirectory() as work:
     (home / "opened.txt").unlink()
     record.resolve().unlink()
 
+    (home / SET).write_text("jit-pool = 640\nenv.MADEIRA_GOG = 1\n")
+    merged = open_app(home)[SET].decode()
+    need(merged == build_ipa.SETTINGS + "jit-pool = 640\nenv.MADEIRA_GOG = 1\n" and open_app(home)[SET].decode() == merged, "our settings go before the user's own, once")
     changed_entry = {**entry, "fpsMode": 0, "title": "Mine"}
     (home / LIB).write_text(json.dumps({"entries": [changed_entry], "version": 1}))
     (home / CFG).write_text("# mine\n")

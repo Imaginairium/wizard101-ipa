@@ -67,6 +67,7 @@ static FILE *log_file;
 enum { ST_WORKING, ST_READY, ST_FAILED, ST_PLAYING };
 static volatile LONG state = ST_WORKING;
 static volatile LONG client_exit;
+static BOOL unchanged; /* nothing was newer on the server */
 
 /* ---- small helpers ---- */
 
@@ -875,6 +876,7 @@ static BOOL update(void)
     snprintf(now, sizeof now, "%s\n%s\n", list_url, opt_full ? "everything" : "base");
     ok = old && !strcmp(old, now) && !opt_check && client_exists();
     free(old);
+    unchanged = ok;
     if (ok) return TRUE;
 
     if (!update_files(list_url)) return FALSE;
@@ -1015,7 +1017,7 @@ static LRESULT CALLBACK window_proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
             return 0;
         }
         /* A moment to press another button, then the game starts by itself. */
-        if (state == ST_READY && !hold && GetTickCount() - ready_at > 3000) {
+        if (state == ST_READY && !hold && GetTickCount() - ready_at > (unchanged ? 1200 : 3000)) {
             play(w);
             return 0;
         }
@@ -1135,7 +1137,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     snprintf(path, sizeof path, "%s-launcher.log", game_dir);
     make_parents(path);
     log_file = fopen(path, "w");
-    logf_("PlayWizard101 1.2%s, game folder %s, patch server %s", steam ? " started for Steam" : "", game_dir, server);
+    logf_("PlayWizard101 1.3%s, game folder %s, patch server %s", steam ? " started for Steam" : "", game_dir, server);
 
     c.lpfnWndProc = window_proc;
     c.hInstance = instance;

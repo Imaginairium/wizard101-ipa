@@ -35,6 +35,11 @@ STEAM_APP = 799960
 # Where Madeira installs Steam's Wizard101, on drive C.
 GAME_FOLDER = "Program Files (x86)/Steam/steamapps/common/Wizard101"
 WINDOWS_FOLDER = "C:\\" + GAME_FOLDER.replace("/", "\\")
+# Madeira's switches, each one off. The first line marks them as added, so it stays as it is.
+SETTINGS = "# Added by the Wizard101 app. Lines further down win over these.\n" + "".join(f"env.MADEIRA_{name} = 0\n" for name in (
+    "EPIC", "GOG", "EA", "AMAZON", "ITCH", "GAMEJOLT", "BATTLE_NET",  # the other stores
+    "UPDATE_CHECK", "LOG_OUTBOX", "GET_HELP", "GET_HELP_OFFER", "RATE_PROMPT",  # Madeira's own versions and reports
+    "CHRISTMAS_LOOK"))
 NOTICE = """This is Madeira {version} (https://github.com/willfaust/Madeira), modified on 2026-12-26:
 a library that sets up Wizard101 (Frameworks/Wizard101Setup.dylib) and the Wizard101 folder were added; the
 app's name, version, identifier, icon and link were changed, and the key for reporting to Madeira's team was removed. Madeira is under the GNU GPL, version 3 or later, with
@@ -176,6 +181,7 @@ def main(source, target):
         shutil.copy(ROOT / "launcher" / PROGRAM, files)
         (files / "entry.json").write_text(json.dumps(library_entry(), ensure_ascii=False), encoding="utf-8")
         (files / "game.cfg").write_text(build_setup.SETUP["config"], encoding="utf-8")
+        (files / "madeira.cfg").write_text(SETTINGS, encoding="utf-8")
         (files / "input.json").write_text('{"touchMode": true}\n', encoding="utf-8")  # a tap clicks where the finger is
         (files / "NOTICE.txt").write_text(NOTICE.format(version=version), encoding="utf-8")
 
