@@ -14,20 +14,20 @@
       "category": "games",
       "versions": [
         {
-          "version": "1.2",
+          "version": "1.3",
           "buildVersion": "306",
           "date": "2026-12-26",
-          "size": 425148222,
-          "downloadURL": "https://github.com/Imaginairium/wizard101-ipa/releases/download/v1.2/Wizard101.ipa",
+          "size": 425148812,
+          "downloadURL": "https://github.com/Imaginairium/wizard101-ipa/releases/download/v1.3/Wizard101.ipa",
           "minOSVersion": "18.0",
-          "localizedDescription": "The launcher closes before the game starts, and the app opens straight into the game."
+          "localizedDescription": "Shows only what Wizard101 needs: the other game stores and Madeira's own update notices are off. Starts the game sooner when there is no update."
         }
       ],
-      "version": "1.2",
+      "version": "1.3",
       "versionDate": "2026-12-26",
-      "versionDescription": "The launcher closes before the game starts, and the app opens straight into the game.",
-      "downloadURL": "https://github.com/Imaginairium/wizard101-ipa/releases/download/v1.2/Wizard101.ipa",
-      "size": 425148222,
+      "versionDescription": "Shows only what Wizard101 needs: the other game stores and Madeira's own update notices are off. Starts the game sooner when there is no update.",
+      "downloadURL": "https://github.com/Imaginairium/wizard101-ipa/releases/download/v1.3/Wizard101.ipa",
+      "size": 425148812,
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
