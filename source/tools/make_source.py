@@ -14,6 +14,10 @@ ABOUT = ("Runs your own Steam copy of Wizard101 through Madeira 0.3.6. The game 
          "Not made or supported by KingsIsle, Valve or the authors of Madeira.")
 
 
+def identifiers(source):
+    return source["identifier"], [a["bundleIdentifier"] for a in source["apps"]]
+
+
 def main(ipa, repository, news, out):
     with zipfile.ZipFile(ipa) as z:
         info = plistlib.loads(z.read("Payload/Madeira.app/Info.plist"))
@@ -30,8 +34,12 @@ def main(ipa, repository, news, out):
         "version": version, "versionDate": day, "versionDescription": news, "downloadURL": link, "size": size,
         "appPermissions": {"entitlements": [], "privacy": {}},
     }
+    source = {"name": "Wizard101 on iPhone", "identifier": "com.wizard101mobile.source", "iconURL": icon, "apps": [app], "news": []}
+    if os.path.exists(out):  # FlareStore takes a source or app with another identifier for a new one, not for an update
+        with open(out, encoding="utf-8") as f:
+            assert identifiers(json.load(f)) == identifiers(source), "the source's or the app's identifier changed"
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"name": "Wizard101 on iPhone", "identifier": "com.wizard101mobile.source", "iconURL": icon, "apps": [app], "news": []}, f, indent=2)
+        json.dump(source, f, indent=2)
         f.write("\n")
 
 
