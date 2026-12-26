@@ -1,0 +1,45 @@
+name: Publish Wizard101
+
+# Started by hand: Actions > Publish Wizard101 > Run workflow. Builds the IPA from Madeira's own release and the
+# code in source/, checks it, publishes it as a release and points the FlareStore source at it.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+env:
+  MADEIRA: v0.3.6
+  MADEIRA_IPA: https://github.com/willfaust/Madeira/releases/download/v0.3.6/Madeira-0.3.6.ipa
+  MADEIRA_SHA256: 3e086fa239eae50a995959fbfabc762adc77a18142a05e3238857fe928cf64f6
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q clang lld llvm zip
+      - name: Get Madeira
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/Madeira.ipa" "$MADEIRA_IPA"
+          echo "$MADEIRA_SHA256  $RUNNER_TEMP/Madeira.ipa" | sha256sum -c
+          git clone -q --depth 1 --branch "$MADEIRA" https://github.com/willfaust/Madeira.git "$RUNNER_TEMP/madeira"
+      - name: Build
+        run: python3 source/ios/build_ipa.py "$RUNNER_TEMP/Madeira.ipa" "$RUNNER_TEMP/Wizard101.ipa"
+      - name: Check
+        run: python3 source/tests/check_ipa.py "$RUNNER_TEMP/Madeira.ipa" "$RUNNER_TEMP/Wizard101.ipa" "$RUNNER_TEMP/madeira"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(cat source/VERSION)"
+          gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title "Wizard101 on iPhone ${tag#v}" --notes-file WHATS_NEW.txt
+          gh release upload "$tag" "$RUNNER_TEMP/Wizard101.ipa" --clobber
+          python3 source/tools/make_source.py "$RUNNER_TEMP/Wizard101.ipa" "$GITHUB_REPOSITORY" "$(cat WHATS_NEW.txt)" apps.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          git diff --cached --quiet || { git commit -qm "Point the source at $tag" && git push; }

@@ -37,7 +37,7 @@ GAME_FOLDER = "Program Files (x86)/Steam/steamapps/common/Wizard101"
 WINDOWS_FOLDER = "C:\\" + GAME_FOLDER.replace("/", "\\")
 NOTICE = """This is Madeira {version} (https://github.com/willfaust/Madeira), modified on 2026-12-26:
 a library that sets up Wizard101 (Frameworks/Wizard101Setup.dylib) and the Wizard101 folder were added; the
-app's name, identifier, icon and link were changed, and the key for reporting to Madeira's team was removed. Madeira is under the GNU GPL, version 3 or later, with
+app's name, version, identifier, icon and link were changed, and the key for reporting to Madeira's team was removed. Madeira is under the GNU GPL, version 3 or later, with
 the additional permission in its LICENSE-EXCEPTION.md; the changes are under the same terms.
 Madeira's source is at the address above, tag v{version}. The source of the changes, with the scripts that build them:
 https://github.com/Imaginairium/wizard101-ipa
@@ -154,6 +154,7 @@ def main(source, target):
         (app / "Madeira").chmod(0o755)
         build_library(app / "Frameworks/Wizard101Setup.dylib", work)
         info = rename(info)
+        info["CFBundleShortVersionString"] = (ROOT / "VERSION").read_text().strip()  # ours, so that FlareStore sees updates; the build number stays Madeira's
         info["CFBundleDisplayName"] = info["CFBundleName"] = "Wizard101"
         info["CFBundleURLTypes"] = [{"CFBundleURLName": BUNDLE_ID, "CFBundleURLSchemes": [SCHEME]}]
         for key in ("CFBundleDocumentTypes", "UTExportedTypeDeclarations"):  # setup files stay Madeira's to open

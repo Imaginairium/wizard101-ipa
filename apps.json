@@ -14,7 +14,7 @@
       "category": "games",
       "versions": [
         {
-          "version": "0.3.6",
+          "version": "1.2",
           "buildVersion": "306",
           "date": "2026-12-26",
           "size": 425148222,
@@ -23,7 +23,7 @@
           "localizedDescription": "The launcher closes before the game starts, and the app opens straight into the game."
         }
       ],
-      "version": "0.3.6",
+      "version": "1.2",
       "versionDate": "2026-12-26",
       "versionDescription": "The launcher closes before the game starts, and the app opens straight into the game.",
       "downloadURL": "https://github.com/Imaginairium/wizard101-ipa/releases/download/v1.2/Wizard101.ipa",

@@ -63,8 +63,8 @@ need(b[:-1] == a and b"@rpath/Wizard101Setup.dylib\0" in b[-1] and len(before) =
      and unlinked[end:] == before[end:].replace(b"localdevvpn://enable?scheme=madeira\0", b"localdevvpn://enable?scheme=wizplay\0"),
      "the app loads our library too; in its code only the name of its links differs")
 info, was = plistlib.loads(result.read(APP + "Info.plist")), plistlib.loads(source.read(APP + "Info.plist"))
-need({k for k in was if info.get(k) != was[k]} == {"CFBundleDisplayName", "CFBundleName", "CFBundleIdentifier", "CFBundleURLTypes", "CFBundleDocumentTypes",
-     "UTExportedTypeDeclarations", "BGTaskSchedulerPermittedIdentifiers", "MadeiraGetHelpKey"} and "MadeiraGetHelpKey" not in info, "Info.plist: its own name, identifier and link, and no reports to Madeira's team")
+need({k for k in was if info.get(k) != was[k]} == {"CFBundleShortVersionString", "CFBundleDisplayName", "CFBundleName", "CFBundleIdentifier", "CFBundleURLTypes", "CFBundleDocumentTypes",
+     "UTExportedTypeDeclarations", "BGTaskSchedulerPermittedIdentifiers", "MadeiraGetHelpKey"} and "MadeiraGetHelpKey" not in info, "Info.plist: its own name, version, identifier and link, and no reports to Madeira's team")
 every = [info] + [plistlib.loads(result.read(n)) for n in extensions]
 shortcuts = (Path(sys.argv[3]) / "app/Madeira/SavesAndShortcuts.swift").read_text(encoding="utf-8")
 need('url.host?.lowercased() == "play"' in shortcuts and '$0.name == "exe"' in shortcuts, "Madeira still opens a game from a link")
